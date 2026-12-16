@@ -335,6 +335,15 @@ final class KBDC_Admin
                         </label>
                     </div>
 
+                    <div class="kbdc-card">
+                        <h2><?php esc_html_e('Uninstall', 'kbdc-brand-discounts-for-woocommerce'); ?></h2>
+                        <label class="kbdc-check">
+                            <input type="checkbox" name="kbdc-delete-data" value="1">
+                            <span><?php esc_html_e('Delete all plugin data (rules, settings and product exclusions) when the plugin is deleted', 'kbdc-brand-discounts-for-woocommerce'); ?></span>
+                        </label>
+                        <p class="description"><?php esc_html_e('Leave unchecked to keep the data, so reinstalling the plugin brings everything back.', 'kbdc-brand-discounts-for-woocommerce'); ?></p>
+                    </div>
+
                     <div class="kbdc-card kbdc-help">
                         <h2><?php esc_html_e('How it works', 'kbdc-brand-discounts-for-woocommerce'); ?></h2>
                         <ul>

@@ -9,7 +9,7 @@
     ['include', 'exclude'].forEach((p) => ['brands', 'categories', 'tags', 'products'].forEach((g) => LIST_KEYS.push(p + '_' + g)));
 
     let rules = (D.rules || []).map(normalize);
-    let settings = Object.assign({mode: 'best', badge: false, max_discount: 0, rounding: '', rounding_mode: 'down'}, D.settings);
+    let settings = Object.assign({mode: 'best', badge: false, max_discount: 0, rounding: '', rounding_mode: 'down', delete_data: false}, D.settings);
     const productNames = Object.assign({}, D.products);
     const termNames = {};
     GROUPS.forEach((g) => {
@@ -256,6 +256,7 @@
 
     $('input[name="kbdc-mode"][value="' + settings.mode + '"]').prop('checked', true);
     $('input[name="kbdc-badge"]').prop('checked', !!settings.badge);
+    $('input[name="kbdc-delete-data"]').prop('checked', !!settings.delete_data);
 
     $('#kbdc-max-discount').val(parseFloat(settings.max_discount) > 0 ? settings.max_discount : '');
     $('#kbdc-rounding').val(settings.rounding || '');
@@ -313,6 +314,10 @@
     });
     $('input[name="kbdc-badge"]').on('change', function () {
         settings.badge = this.checked;
+        setDirty(true);
+    });
+    $('input[name="kbdc-delete-data"]').on('change', function () {
+        settings.delete_data = this.checked;
         setDirty(true);
     });
 

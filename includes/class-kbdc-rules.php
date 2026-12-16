@@ -98,7 +98,7 @@ final class KBDC_Rules
     /**
      * Global settings.
      *
-     * @return array{mode:string,badge:bool,max_discount:float,rounding:string,rounding_mode:string}
+     * @return array{mode:string,badge:bool,max_discount:float,rounding:string,rounding_mode:string,delete_data:bool}
      */
     public static function settings()
     {
@@ -133,6 +133,7 @@ final class KBDC_Rules
             'max_discount' => min(100, max(0, $max)), // 0 = no cap.
             'rounding' => in_array($rounding, self::rounding_endings(), true) ? $rounding : '',
             'rounding_mode' => (isset($raw['rounding_mode']) && 'nearest' === $raw['rounding_mode']) ? 'nearest' : 'down',
+            'delete_data' => !empty($raw['delete_data']), // Off by default: uninstalling keeps the data.
         );
     }
 
