@@ -4,7 +4,7 @@
  * Plugin URI:           https://keramaros.gr
  * Description:          Automatic percentage or fixed-amount discounts by brand, category, tag or product, with scheduling and drag &amp; drop priority. A product's own sale price always takes precedence.
  * Version:              1.0.0
- * Author:               Keramaros Antonios
+ * Author:               Keramaros Antonios, Claude (Anthropic)
  * Author URI:           https://keramaros.gr
  * Text Domain:          kbdc-brand-discounts-for-woocommerce
  * Domain Path:          /languages
