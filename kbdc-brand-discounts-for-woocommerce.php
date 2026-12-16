@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:          KBDC Brand Discounts for WooCommerce
+ * Plugin Name:          Brand Discounts for WooCommerce
  * Plugin URI:           https://keramaros.gr
  * Description:          Automatic percentage or fixed-amount discounts by brand, category, tag or product, with scheduling and drag &amp; drop priority. A product's own sale price always takes precedence.
  * Version:              1.0.0

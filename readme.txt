@@ -1,4 +1,4 @@
-=== KBDC Brand Discounts for WooCommerce ===
+=== Brand Discounts for WooCommerce ===
 Contributors: keramaros
 Tags: woocommerce, discounts, brands, sale, pricing
 Requires at least: 6.2
