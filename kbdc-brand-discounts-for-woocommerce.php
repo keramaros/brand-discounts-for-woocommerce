@@ -15,6 +15,7 @@
  * WC tested up to:      10.4
  * License:              GPL-2.0-or-later
  * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
+ * Update URI:           https://github.com/antoniskeramaros/kbdc-brand-discounts-for-woocommerce
  *
  * @package KBDC
  */
@@ -25,6 +26,9 @@ define('KBDC_VERSION', '1.0.0');
 define('KBDC_FILE', __FILE__);
 define('KBDC_DIR', plugin_dir_path(__FILE__));
 define('KBDC_URL', plugin_dir_url(__FILE__));
+
+// Updates from GitHub releases, keeping the plugin folder name (generic drop-in, see the file header).
+(require KBDC_DIR . 'includes/github-updater.php')(KBDC_FILE);
 
 /**
  * Taxonomy used for brands. WooCommerce core (9.6+) registers `product_brand`.

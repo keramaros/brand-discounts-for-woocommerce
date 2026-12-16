@@ -1,0 +1,86 @@
+# Generic release workflow for WordPress plugins: copy this file unchanged into any plugin repository.
+#
+# Push a tag like v1.2.3 (or 1.2.3):  git tag v1.2.3 && git push origin master v1.2.3
+# The job:
+#   1. fails if the tag does not match "Version:" in the main plugin file (or readme.txt "Stable tag"),
+#   2. builds SLUG.zip with one top folder SLUG/ (SLUG = main plugin file name without .php),
+#      leaving out everything marked export-ignore in .gitattributes,
+#   3. publishes a GitHub release with that zip and the readme.txt changelog entry of the version.
+# Link that always installs the latest version:
+#   https://github.com/OWNER/REPO/releases/latest/download/SLUG.zip
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - '[0-9]*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      PLUGIN_SLUG: ''  # Optional: zip/folder name, only if it must differ from the main file name.
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check version
+        id: meta
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          main="$(grep -lE '^[[:space:]/*#@]*Plugin Name:' ./*.php | head -n 1 || true)"
+          if [ -z "$main" ]; then
+            echo "::error::No main plugin file found (a .php file in the repository root with a 'Plugin Name:' header)."
+            exit 1
+          fi
+          main="${main#./}"
+          slug="${PLUGIN_SLUG:-${main%.php}}"
+          version="$(grep -m 1 -E '^[[:space:]/*#@]*Version:' "$main" | sed -E 's/.*Version:[[:space:]]*//' | tr -d '\r' | sed -E 's/[[:space:]]+$//')"
+          if [ "${tag#v}" != "$version" ]; then
+            echo "::error file=$main::Tag $tag does not match 'Version: $version' in $main. Bump the version or fix the tag."
+            exit 1
+          fi
+          if [ -f readme.txt ]; then
+            stable="$(grep -m 1 -iE '^Stable tag:' readme.txt | sed -E 's/^[^:]*:[[:space:]]*//' | tr -d '\r' | sed -E 's/[[:space:]]+$//' || true)"
+            if [ -n "$stable" ] && [ "$stable" != "trunk" ] && [ "$stable" != "$version" ]; then
+              echo "::error file=readme.txt::'Stable tag: $stable' in readme.txt does not match version $version."
+              exit 1
+            fi
+          fi
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build zip
+        env:
+          SLUG: ${{ steps.meta.outputs.slug }}
+        run: |
+          set -euo pipefail
+          mkdir -p "build/$SLUG"
+          git archive --format=tar HEAD | tar -x -C "build/$SLUG"
+          (cd build && zip -qr "../$SLUG.zip" "$SLUG")
+          unzip -l "$SLUG.zip"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.meta.outputs.slug }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          : > notes.md
+          if [ -f readme.txt ]; then
+            # Lines under "= VERSION =" in readme.txt, up to the next "=" heading.
+            awk -v v="$VERSION" '{ h = $0; gsub(/[= \t\r]/, "", h) } /^=/ { if (on) exit; if (h == v) { on = 1; next } } on { print }' readme.txt | tr -d '\r' > notes.md
+          fi
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" "$SLUG.zip" --clobber
+          elif [ -s notes.md ]; then
+            gh release create "$tag" "$SLUG.zip" --title "$tag" --notes-file notes.md --verify-tag
+          else
+            gh release create "$tag" "$SLUG.zip" --title "$tag" --generate-notes --verify-tag
+          fi

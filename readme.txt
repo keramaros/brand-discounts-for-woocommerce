@@ -53,7 +53,21 @@ Create discount rules under **WooCommerce → Brand Discounts**.
 * Discounts are applied at runtime. WooCommerce's price lookup table (used to sort/filter by price) keeps the regular prices.
 * If you use a full-page cache, purge it after changing rules or when a scheduled rule starts or ends.
 
+== Installation ==
+
+1. Download `kbdc-brand-discounts-for-woocommerce.zip` from the [latest release](https://github.com/antoniskeramaros/kbdc-brand-discounts-for-woocommerce/releases/latest) (not the "Source code" zip).
+2. Go to Plugins → Add New Plugin → Upload Plugin, upload the zip and activate it.
+
+= Updates =
+
+New versions appear under Dashboard → Updates and on the Plugins screen, like any other plugin. "Check again" on Dashboard → Updates looks for a new release right away.
+
+You can also upload any GitHub zip of the plugin (release, tag or branch download) over the installed copy: WordPress offers "Replace current with uploaded" and the plugin stays active.
+
+To remove an old copy left in a folder like `kbdc-brand-discounts-for-woocommerce-main`, delete that folder over FTP/SSH. The Plugins screen "Delete" link runs the plugin's uninstaller, which also erases the rules and settings of the active copy.
+
 == Changelog ==
 
 = 1.0.0 =
 * Initial release.
+* Updates directly from GitHub releases.
