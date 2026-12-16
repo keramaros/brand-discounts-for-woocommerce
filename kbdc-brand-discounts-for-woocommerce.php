@@ -15,7 +15,7 @@
  * WC tested up to:      10.4
  * License:              GPL-2.0-or-later
  * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
- * Update URI:           https://github.com/antoniskeramaros/kbdc-brand-discounts-for-woocommerce
+ * Update URI:           https://github.com/keramaros/brand-discounts-for-woocommerce
  *
  * @package KBDC
  */

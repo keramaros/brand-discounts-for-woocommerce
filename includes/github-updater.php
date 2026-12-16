@@ -31,8 +31,8 @@
  *   Results are cached for 6 hours; "Check again" on Dashboard > Updates skips the cache.
  * - Problems go to debug.log when WP_DEBUG is on, prefixed with "[github-updater]".
  *
- * First install: use the release zip (or WP-CLI). Until the plugin is installed and active,
- * this code cannot rename anything.
+ * First install: use the release zip SLUG.zip (wp-admin upload, or WP-CLI with its URL).
+ * Until the plugin is installed and active, this code cannot rename anything.
  *
  * @version 1.0.0
  * @license GPL-2.0-or-later

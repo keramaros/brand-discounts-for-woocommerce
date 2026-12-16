@@ -55,7 +55,7 @@ Create discount rules under **WooCommerce → Brand Discounts**.
 
 == Installation ==
 
-1. Download `kbdc-brand-discounts-for-woocommerce.zip` from the [latest release](https://github.com/antoniskeramaros/kbdc-brand-discounts-for-woocommerce/releases/latest) (not the "Source code" zip).
+1. Download `kbdc-brand-discounts-for-woocommerce.zip` from the [latest release](https://github.com/keramaros/brand-discounts-for-woocommerce/releases/latest) (not the "Source code" zip).
 2. Go to Plugins → Add New Plugin → Upload Plugin, upload the zip and activate it.
 
 = Updates =
@@ -64,7 +64,7 @@ New versions appear under Dashboard → Updates and on the Plugins screen, like 
 
 You can also upload any GitHub zip of the plugin (release, tag or branch download) over the installed copy: WordPress offers "Replace current with uploaded" and the plugin stays active.
 
-To remove an old copy left in a folder like `kbdc-brand-discounts-for-woocommerce-main`, delete that folder over FTP/SSH. The Plugins screen "Delete" link runs the plugin's uninstaller, which also erases the rules and settings of the active copy.
+To remove an old copy left in a folder like `brand-discounts-for-woocommerce-main` or `brand-discounts-for-woocommerce-1.0.0`, delete that folder over FTP/SSH. The Plugins screen "Delete" link runs the plugin's uninstaller, which also erases the rules and settings of the active copy.
 
 == Changelog ==
 
