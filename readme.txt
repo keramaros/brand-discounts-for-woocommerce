@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 9.6
 WC tested up to: 10.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,10 @@ Users with the `manage_woocommerce` capability: shop managers and administrators
 By default they are kept: rules, settings and product exclusions stay in the database, so reinstalling brings them back. To remove everything, check **Uninstall → Delete all plugin data** on the plugin screen, click **Save changes**, then delete the plugin.
 
 == Changelog ==
+
+= 1.0.1 =
+* Deleting the plugin now keeps its rules, settings and product exclusions. To remove them too, check "Delete all plugin data" under Uninstall in the settings first.
+* Tested up to WordPress 7.2.
 
 = 1.0.0 =
 * Initial release.
