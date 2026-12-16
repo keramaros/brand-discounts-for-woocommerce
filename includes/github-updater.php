@@ -230,12 +230,15 @@ return function ($plugin_file) {
                 $upgrader->skin->feedback('downloading_package', $package);
             }
 
+            // Release assets need "octet-stream" to get the file instead of its JSON description;
+            // the zipball endpoint rejects that header (HTTP 415) and wants the default one.
+            $accept   = false !== strpos($package, '/releases/assets/') ? 'application/octet-stream' : 'application/vnd.github+json';
             $response = wp_remote_get(
                 $package,
                 array(
                     'timeout'     => 30,
                     'redirection' => 0,
-                    'headers'     => $this->request_headers('application/octet-stream'),
+                    'headers'     => $this->request_headers($accept),
                 )
             );
             $location = is_wp_error($response) ? '' : (string) wp_remote_retrieve_header($response, 'location');
